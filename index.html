@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#fce7ee" />
+  <title>A Digital Tulip Garden for You 🌷</title>
+
+  <!-- Aesthetic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       Digital Tulip Garden — Aesthetic Pastel Stylesheet
+       ========================================================= */
+    :root {
+      --cream: #fff9f4;
+      --cream-card: rgba(255, 252, 249, 0.86);
+      --blush: #fce7ee;
+      --blush-soft: #fff0f4;
+      --petal-pink: #f497b6;
+      --petal-deep: #d65f87;
+      --peach: #f7b497;
+      --lavender: #cbb2eb;
+      --butter: #f6dc87;
+      --sage: #7a9b7e;
+      --sage-dark: #4f6d54;
+      --ink: #3c2f34;
+      --ink-soft: #6e5a62;
+      --ink-muted: #9a858e;
+      --line: rgba(214, 95, 135, 0.16);
+      --shadow-soft: 0 24px 60px rgba(139, 80, 102, 0.14), 0 4px 16px rgba(139, 80, 102, 0.06);
+      --shadow-btn: 0 10px 24px rgba(214, 95, 135, 0.28);
+
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-script: "Caveat", cursive;
+      --font-sans: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 16%, #ffe6ee 0%, transparent 48%),
+        radial-gradient(circle at 88% 12%, #f1e6fc 0%, transparent 45%),
+        radial-gradient(circle at 75% 88%, #fef0dc 0%, transparent 48%),
+        linear-gradient(160deg, #fff9f4 0%, #fff1f5 52%, #f8f5ef 100%);
+      overflow-x: hidden;
+    }
+
+    /* Subtle tactile paper texture */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient glowing pastel blobs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(68px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: orbDrift 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: #ffd3e1;
+      top: -70px;
+      left: -70px;
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: #e4d5fb;
+      bottom: -60px;
+      right: -70px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 220px;
+      height: 220px;
+      background: #ffe9c8;
+      top: 44%;
+      right: 10%;
+      animation-delay: -11s;
+    }
+
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, 18px) scale(1.08); }
+    }
+
+    /* Floating petals canvas */
+    #petalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Top Tulip Progress Pill */
+    .progress-shell {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .progress-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 252, 249, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 24px rgba(139, 80, 102, 0.1);
+    }
+
+    .tulip-steps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-bud {
+      background: none;
+      border: none;
+      padding: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.45;
+      transform: scale(0.88);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    .step-bud.visited {
+      opacity: 0.85;
+      transform: scale(0.96);
+    }
+
+    .step-bud.current {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+
+    .step-bud:hover {
+      opacity: 1;
+    }
+
+    .progress-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    /* Main Stage & Pop-Up Page Cards */
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 78px 16px 32px;
+    }
+
+    .page-card {
+      grid-area: 1 / 1;
+      width: 100%;
+      max-width: 560px;
+      background: var(--cream-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 30px;
+      box-shadow: var(--shadow-soft);
+      padding: 34px 28px 28px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(28px) scale(0.94);
+      transition:
+        opacity 0.48s ease,
+        transform 0.58s cubic-bezier(0.22, 1.32, 0.36, 1),
+        visibility 0.48s ease;
+    }
+
+    .page-card.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .page-card.leaving {
+      opacity: 0;
+      transform: translateY(-22px) scale(0.95);
+    }
+
+    .card-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--petal-deep);
+    }
+
+    .display-title {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 6vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .italic-accent {
+      font-style: italic;
+      color: var(--petal-deep);
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      max-width: 400px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .body-copy {
+      margin: 0 0 18px;
+      max-width: 420px;
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--ink-soft);
+    }
+
+    .soft-quote {
+      margin: 2px 0 24px;
+      padding: 14px 18px;
+      max-width: 390px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(252, 231, 238, 0.72), rgba(246, 239, 255, 0.65));
+      border: 1px solid rgba(214, 95, 135, 0.12);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    /* Action Buttons */
+    .card-actions {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .card-actions.single-action {
+      justify-content: center;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .btn-primary {
+      border: none;
+      padding: 12px 26px;
+      color: #fff;
+      background: linear-gradient(135deg, #eb86a8 0%, #d8648c 100%);
+      box-shadow: var(--shadow-btn);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(214, 95, 135, 0.34);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    .btn-primary:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(139, 80, 102, 0.16);
+      padding: 11px 20px;
+      color: var(--ink-soft);
+    }
+
+    .btn-ghost:hover {
+      background: #fff;
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* PAGE 1: Interactive Envelope */
+    .envelope-btn {
+      background: none;
+      border: none;
+      padding: 10px 6px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 244px;
+      height: 158px;
+      perspective: 700px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 18px 26px rgba(164, 96, 118, 0.22));
+    }
+
+    .envelope-btn:hover .envelope {
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #fae0e8, #f2cad7);
+      z-index: 1;
+    }
+
+    .env-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      height: 126px;
+      border-radius: 10px;
+      background: #fffaf5;
+      border: 1px solid rgba(214, 95, 135, 0.14);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.65s cubic-bezier(0.22, 1.28, 0.36, 1) 0.15s;
+    }
+
+    .env-letter-script {
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: var(--petal-deep);
+    }
+
+    .env-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 14px;
+      background:
+        linear-gradient(33deg, #f9d8e2 49.5%, transparent 50%) left bottom / 51% 100% no-repeat,
+        linear-gradient(-33deg, #f7d0dc 49.5%, transparent 50%) right bottom / 51% 100% no-repeat;
+      overflow: hidden;
+    }
+
+    .env-front::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54%;
+      background: linear-gradient(180deg, #fbe4ec 0%, #f5cbd8 100%);
+      clip-path: polygon(0 100%, 50% 6%, 100% 100%);
+    }
+
+    .env-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 58%;
+      z-index: 4;
+      background: linear-gradient(180deg, #fcebf0 0%, #f3c8d7 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.25s;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #f18fb0, #c8527a 72%);
+      box-shadow: 0 5px 14px rgba(173, 62, 100, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope.is-open .env-flap {
+      transform: rotateX(178deg);
+      z-index: 1;
+    }
+
+    .envelope.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+
+    .envelope.is-open .env-letter {
+      transform: translateY(-64px);
+    }
+
+    .tap-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      animation: gentlePulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* PAGE 2: Blooming Hero Tulip */
+    .bloom-stage {
+      margin: 4px 0 6px;
+    }
+
+    .hero-tulip .tulip-head {
+      transform-origin: 110px 112px;
+      transform: scale(0.45);
+      opacity: 0;
+    }
+
+    .hero-tulip .petal-left,
+    .hero-tulip .petal-right {
+      transform-origin: 110px 114px;
+    }
+
+    .hero-tulip .unfurl-leaf-l {
+      transform-origin: 108px 192px;
+      transform: rotate(22deg) scale(0.5);
+      opacity: 0;
+    }
+
+    .hero-tulip .unfurl-leaf-r {
+      transform-origin: 112px 182px;
+      transform: rotate(-22deg) scale(0.5);
+      opacity: 0;
+    }
+
+    .page-card[data-page="2"].active .tulip-head {
+      animation: bloomHead 1.15s cubic-bezier(0.22, 1.38, 0.36, 1) 0.18s forwards;
+    }
+
+    .page-card[data-page="2"].active .petal-left {
+      animation: openLeft 1.2s ease-out 0.32s forwards;
+    }
+
+    .page-card[data-page="2"].active .petal-right {
+      animation: openRight 1.2s ease-out 0.32s forwards;
+    }
+
+    .page-card[data-page="2"].active .unfurl-leaf-l {
+      animation: leafInL 0.95s cubic-bezier(0.22, 1.3, 0.36, 1) 0.12s forwards;
+    }
+
+    .page-card[data-page="2"].active .unfurl-leaf-r {
+      animation: leafInR 0.95s cubic-bezier(0.22, 1.3, 0.36, 1) 0.22s forwards;
+    }
+
+    .page-card[data-page="2"].active .halo-pulse {
+      animation: haloBreath 3.5s ease-in-out infinite;
+      transform-origin: 110px 86px;
+    }
+
+    @keyframes bloomHead {
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes openLeft {
+      0% { transform: rotate(10deg); }
+      100% { transform: rotate(-10deg); }
+    }
+
+    @keyframes openRight {
+      0% { transform: rotate(-10deg); }
+      100% { transform: rotate(10deg); }
+    }
+
+    @keyframes leafInL {
+      to { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    @keyframes leafInR {
+      to { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    @keyframes haloBreath {
+      0%, 100% { transform: scale(0.95); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 0.85; }
+    }
+
+    /* PAGE 3: Pick a Tulip Garden */
+    .tulip-garden {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 4px 0 20px;
+    }
+
+    .garden-tulip-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.62);
+      padding: 14px 8px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(139, 80, 102, 0.08);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .garden-tulip-btn:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .garden-tulip-btn .gt-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .garden-tulip-btn .gt-left,
+    .garden-tulip-btn .gt-right,
+    .garden-tulip-btn .gt-center {
+      transform-origin: 28px 34px;
+      transition: transform 0.55s cubic-bezier(0.22, 1.38, 0.36, 1);
+    }
+
+    .garden-tulip-btn.bloomed {
+      background: #fff;
+      border-color: rgba(232, 126, 161, 0.42);
+      box-shadow: 0 12px 26px rgba(214, 95, 135, 0.16);
+    }
+
+    .garden-tulip-btn.bloomed .gt-left {
+      transform: rotate(-16deg);
+    }
+
+    .garden-tulip-btn.bloomed .gt-right {
+      transform: rotate(16deg);
+    }
+
+    .garden-tulip-btn.bloomed .gt-center {
+      transform: scale(1.06);
+    }
+
+    .garden-tulip-btn.selected {
+      transform: translateY(-4px) scale(1.04);
+      border-color: var(--petal-deep);
+    }
+
+    .garden-tulip-btn.bloomed .gt-label {
+      color: var(--petal-deep);
+    }
+
+    .reason-box {
+      width: 100%;
+      min-height: 108px;
+      padding: 16px 20px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 240, 245, 0.92), rgba(248, 241, 255, 0.85));
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .reason-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--petal-deep);
+    }
+
+    .reason-text {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .reason-text.pop {
+      animation: textPop 0.38s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    @keyframes textPop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .mini-bouquet-banner {
+      margin-top: 12px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(122, 155, 126, 0.15);
+      border: 1px solid rgba(122, 155, 126, 0.3);
+      color: var(--sage-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      animation: textPop 0.45s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    /* PAGE 4: Polaroid Memory Wall */
+    .polaroid-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 14px;
+      padding: 8px 4px 6px;
+    }
+
+    .polaroid-card {
+      position: relative;
+      border: none;
+      background: #fffdfb;
+      padding: 9px 9px 28px;
+      border-radius: 6px;
+      box-shadow: 0 12px 26px rgba(105, 68, 82, 0.14);
+      cursor: pointer;
+      transform: rotate(var(--tilt, -2deg));
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.03);
+      box-shadow: 0 18px 34px rgba(105, 68, 82, 0.22);
+      z-index: 3;
+    }
+
+    .polaroid-card::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--tape-tilt, -3deg));
+      width: 54px;
+      height: 16px;
+      background: rgba(244, 179, 200, 0.56);
+      border-radius: 2px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #fceef3;
+      display: grid;
+      place-items: center;
+    }
+
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .polaroid-fallback span {
+      font-family: var(--font-script);
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+    }
+
+    .polaroid-caption {
+      margin: 9px 0 0;
+      font-family: var(--font-script);
+      font-size: 1.15rem;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    /* PAGE 5: Scratch Card Song Dedication */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(139, 80, 102, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(145deg, #fff5f8 0%, #f6effd 100%);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-reveal {
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .vinyl-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .vinyl-disc {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle at center, #2d2428 0px, #2d2428 2px, #3f3338 3px, #2d2428 4px);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(60, 47, 52, 0.25);
+      animation: vinylSpin 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.spinning {
+      animation-play-state: running;
+    }
+
+    .vinyl-label {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f497b6, #cbb2eb);
+      display: grid;
+      place-items: center;
+    }
+
+    .vinyl-label span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff9f4;
+    }
+
+    @keyframes vinylSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dedication-badge {
+      font-family: var(--font-script);
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--petal-deep);
+    }
+
+    .dedication-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #231b1f;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(60, 47, 52, 0.14);
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-placeholder {
+      color: rgba(255, 245, 248, 0.75);
+      font-size: 0.85rem;
+    }
+
+    .song-links {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-play-song {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      background: linear-gradient(135deg, #eb86a8, #d65f87);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(214, 95, 135, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-play-song:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-youtube-link {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(139, 80, 102, 0.18);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-youtube-link:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.65s ease;
+    }
+
+    .scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    .scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reveal-helper {
+      margin-top: 12px;
+      border: none;
+      background: none;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .reveal-helper:hover {
+      color: var(--petal-deep);
+    }
+
+    .reveal-helper.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* PAGE 6: Heartfelt Letter Stationery */
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      padding: 28px 24px 24px;
+      margin-top: 8px;
+      border-radius: 20px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 30px,
+          rgba(214, 95, 135, 0.08) 31px
+        ),
+        linear-gradient(180deg, #fffdf9 0%, #fff6f2 100%);
+      border: 1px solid rgba(214, 95, 135, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 30px rgba(139, 80, 102, 0.09);
+    }
+
+    .letter-corner-tulip {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      opacity: 0.85;
+    }
+
+    .letter-body {
+      padding-right: 26px;
+    }
+
+    .letter-line {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      line-height: 1.72;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .letter-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-closing-line {
+      font-weight: 600;
+      color: var(--petal-deep);
+      margin-bottom: 6px;
+    }
+
+    .letter-sign {
+      margin: 14px 0 0;
+      text-align: right;
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: var(--petal-deep);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .letter-sign.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PAGE 7: Finale Bouquet */
+    .bouquet-stage {
+      margin: 4px 0 8px;
+    }
+
+    .full-bouquet .btulip {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      opacity: 0;
+    }
+
+    .page-card[data-page="7"].active .bt-5 { animation: bouquetPop 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.1s forwards; }
+    .page-card[data-page="7"].active .bt-2 { animation: bouquetPop 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.2s forwards; }
+    .page-card[data-page="7"].active .bt-3 { animation: bouquetPop 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.28s forwards; }
+    .page-card[data-page="7"].active .bt-1 { animation: bouquetPop 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.36s forwards; }
+    .page-card[data-page="7"].active .bt-4 { animation: bouquetPop 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.44s forwards; }
+    .page-card[data-page="7"].active .bt-6 { animation: bouquetPop 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.52s forwards; }
+    .page-card[data-page="7"].active .bt-7 { animation: bouquetPop 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.6s forwards; }
+
+    .page-card[data-page="7"].active .full-bouquet {
+      animation: gentleSway 4.8s ease-in-out 0.9s infinite;
+      transform-origin: 160px 275px;
+    }
+
+    @keyframes bouquetPop {
+      0% { opacity: 0; scale: 0.45; }
+      100% { opacity: 1; scale: 1; }
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+
+    .finale-copy {
+      margin-bottom: 8px;
+    }
+
+    .finale-signature {
+      margin: 0 0 6px;
+      font-family: var(--font-script);
+      font-size: 1.7rem;
+      color: var(--petal-deep);
+    }
+
+    .tiny-footer {
+      margin: 16px 0 0;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* Polaroid Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(60, 40, 48, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .lightbox-card {
+      width: 100%;
+      max-width: 360px;
+      background: #fffdfb;
+      border-radius: 10px;
+      padding: 14px 14px 22px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      transform: scale(0.9);
+      transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    .lightbox.open .lightbox-card {
+      transform: scale(1);
+    }
+
+    .lightbox-media {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fceef3;
+    }
+
+    .lightbox-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-caption {
+      margin: 14px 0 4px;
+      font-family: var(--font-script);
+      font-size: 1.65rem;
+      color: var(--ink);
+    }
+
+    .lightbox-note {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    /* Responsive Tuning */
+    @media (max-width: 520px) {
+      .stage {
+        padding: 72px 12px 26px;
+      }
+
+      .page-card {
+        padding: 26px 18px 22px;
+        border-radius: 26px;
+      }
+
+      .tulip-garden {
+        gap: 10px;
+      }
+
+      .garden-tulip-btn {
+        padding: 12px 4px 9px;
+      }
+
+      .letter-paper {
+        padding: 22px 16px 20px;
+      }
+
+      .letter-body {
+        padding-right: 12px;
+      }
+
+      .vinyl-row {
+        gap: 10px;
+      }
+
+      .dedication-badge {
+        font-size: 1.5rem;
+      }
+
+      .progress-pill {
+        gap: 8px;
+        padding: 7px 12px;
+      }
+
+      .tulip-steps {
+        gap: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Soft ambient blurred pastel orbs -->
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Floating tulip petals canvas -->
+  <canvas id="petalsCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Tulip Progress Bar -->
+  <header class="progress-shell" aria-label="Page progress">
+    <div class="progress-pill">
+      <div class="tulip-steps" id="tulipSteps" role="tablist" aria-label="Pages"></div>
+      <span class="progress-count" id="progressCount">1 / 7</span>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage" id="stage">
+
+    <!-- PAGE 1: THE SECRET ENVELOPE -->
+    <section class="page-card active" data-page="1" aria-label="Envelope opening">
+      <div class="card-inner envelope-layout">
+        <p class="eyebrow">A tiny corner of the internet</p>
+        <h1 class="display-title">
+          For my <span class="italic-accent" id="envelopeName">favorite person</span>
+        </h1>
+        <p class="subtitle">
+          Made something soft, quiet, and full of tulips — just to remind you how special you are.
+        </p>
+
+        <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Open envelope">
+          <div class="envelope" id="envelopeVisual">
+            <div class="env-back"></div>
+            <div class="env-letter">
+              <span class="env-letter-script">just for you</span>
+              <span class="env-mini-tulip" aria-hidden="true">
+                <svg viewBox="0 0 36 44" width="26" height="32">
+                  <path d="M18 42 C18 32 18 26 18 20" stroke="#6d9172" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M18 34 C12 31 9 25 11 20 C14 23 17 28 18 34 Z" fill="#8bb08f"/>
+                  <path d="M18 22 C11 22 8 15 10 8 C13 11 16 14 18 22 Z" fill="#f497b6"/>
+                  <path d="M18 22 C25 22 28 15 26 8 C23 11 20 14 18 22 Z" fill="#f497b6"/>
+                  <path d="M18 22 C13 18 14 9 18 4 C22 9 23 18 18 22 Z" fill="#e06e95"/>
+                </svg>
+              </span>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22">
+                <path d="M14 23 V14" stroke="#fff6f8" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M14 16 C9.5 16 7.5 11.5 9 6.5 C11.2 8.8 12.8 11 14 16 Z" fill="#fff6f8" opacity="0.92"/>
+                <path d="M14 16 C18.5 16 20.5 11.5 19 6.5 C16.8 8.8 15.2 11 14 16 Z" fill="#fff6f8" opacity="0.92"/>
+                <path d="M14 16 C11.2 13 11.8 7 14 4 C16.2 7 16.8 13 14 16 Z" fill="#fff"/>
+              </svg>
+            </div>
+          </div>
+          <span class="tap-hint">Tap the seal to open</span>
+        </button>
+
+        <div class="card-actions single-action">
+          <button class="btn-primary" type="button" data-next>
+            Open It <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: THE BLOOMING WELCOME -->
+    <section class="page-card" data-page="2" aria-label="Blooming welcome">
+      <div class="card-inner welcome-layout">
+        <p class="eyebrow">Chapter 01 · A Soft Bloom</p>
+
+        <div class="bloom-stage" aria-hidden="true">
+          <svg class="hero-tulip" viewBox="0 0 220 230" width="190" height="198">
+            <defs>
+              <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#87ac8c" />
+                <stop offset="100%" stop-color="#56785b" />
+              </linearGradient>
+              <linearGradient id="leafGradL" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#618666" />
+                <stop offset="100%" stop-color="#9cc0a0" />
+              </linearGradient>
+              <linearGradient id="petalMain" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#df6d95" />
+                <stop offset="55%" stop-color="#f69cb9" />
+                <stop offset="100%" stop-color="#ffd6e3" />
+              </linearGradient>
+              <linearGradient id="petalSide" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#e580a2" />
+                <stop offset="100%" stop-color="#ffdde8" />
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="86" r="62" fill="#fce4ec" opacity="0.7" class="halo-pulse"/>
+            <path d="M110 218 C108 176 112 140 110 100" stroke="url(#stemGrad)" stroke-width="6.5" fill="none" stroke-linecap="round" class="grow-stem"/>
+            <path d="M108 192 C72 178 52 140 62 104 C82 122 98 152 108 192 Z" fill="url(#leafGradL)" class="unfurl-leaf-l"/>
+            <path d="M112 182 C148 170 166 138 158 106 C138 122 122 148 112 182 Z" fill="url(#leafGradL)" class="unfurl-leaf-r"/>
+            <g class="tulip-head">
+              <path d="M110 114 C72 110 56 76 64 42 C82 54 98 76 110 114 Z" fill="url(#petalSide)" class="petal-left"/>
+              <path d="M110 114 C148 110 164 76 156 42 C138 54 122 76 110 114 Z" fill="url(#petalSide)" class="petal-right"/>
+              <path d="M110 114 C80 98 76 48 110 20 C144 48 140 98 110 114 Z" fill="url(#petalMain)" class="petal-center"/>
+              <path d="M110 110 C98 88 99 54 110 34 C121 54 122 88 110 110 Z" fill="#ffe6ee" opacity="0.45"/>
+            </g>
+          </svg>
+        </div>
+
+        <h2 class="display-title">
+          Hey <span class="italic-accent" id="welcomeName">bestie</span>,
+        </h2>
+        <p class="body-copy">
+          I know you love tulips more than almost anything — so instead of flowers that fade in a week,
+          here's a tiny digital garden that stays blooming whenever you need a smile.
+        </p>
+
+        <div class="soft-quote">
+          “Some people arrive quietly and suddenly make everything feel a little warmer.”
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-ghost" type="button" data-prev>← Back</button>
+          <button class="btn-primary" type="button" data-next>
+            Next <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: PICK A TULIP (INTERACTIVE REASONS) -->
+    <section class="page-card" data-page="3" aria-label="Pick a tulip reasons">
+      <div class="card-inner">
+        <p class="eyebrow">Chapter 02 · Pick Your Tulips</p>
+        <h2 class="display-title">Tap each tulip to bloom</h2>
+        <p class="subtitle">Six little reasons you make life genuinely brighter.</p>
+
+        <div class="tulip-garden" id="tulipGarden" aria-label="Interactive tulip buttons"></div>
+
+        <div class="reason-box" id="reasonBox">
+          <span class="reason-tag" id="reasonTag">0 of 6 bloomed</span>
+          <p class="reason-text" id="reasonText">
+            Start by tapping any tulip bud above to reveal what's tucked inside.
+          </p>
+        </div>
+
+        <div class="mini-bouquet-banner" id="bouquetBanner" hidden>
+          All 6 tulips bloomed — you officially unlocked a mini bouquet!
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-ghost" type="button" data-prev>← Back</button>
+          <button class="btn-primary" type="button" data-next>
+            Next <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: POLAROID MEMORY WALL -->
+    <section class="page-card" data-page="4" aria-label="Polaroid memory wall">
+      <div class="card-inner">
+        <p class="eyebrow">Chapter 03 · Little Snapshots</p>
+        <h2 class="display-title">Moments worth keeping</h2>
+        <p class="subtitle">Tap any Polaroid to peek closer.</p>
+
+        <div class="polaroid-grid" id="polaroidGrid"></div>
+
+        <div class="card-actions">
+          <button class="btn-ghost" type="button" data-prev>← Back</button>
+          <button class="btn-primary" type="button" data-next>
+            Next <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: SCRATCH CARD SONG DEDICATION -->
+    <section class="page-card" data-page="5" aria-label="Scratch card song dedication">
+      <div class="card-inner song-layout">
+        <p class="eyebrow">Chapter 04 · A Hidden Note</p>
+        <h2 class="display-title">Scratch to reveal</h2>
+        <p class="subtitle">Use your finger or cursor to gently scratch off the shimmer card.</p>
+
+        <div class="scratch-wrapper" id="scratchWrapper">
+          <div class="scratch-reveal" id="scratchReveal">
+            <div class="vinyl-row">
+              <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
+                <div class="vinyl-label">
+                  <span></span>
+                </div>
+              </div>
+              <div class="vinyl-meta">
+                <span class="dedication-badge">Dedicated for you</span>
+                <p class="dedication-sub">Press play whenever you want to hear it.</p>
+              </div>
+            </div>
+
+            <div class="video-frame" id="videoFrame">
+              <div class="video-placeholder">Loading song…</div>
+            </div>
+
+            <div class="song-links">
+              <button class="btn-play-song" id="playSongBtn" type="button">
+                ▶ Play Song
+              </button>
+              <a
+                class="btn-youtube-link"
+                id="youtubeFallbackLink"
+                href="https://youtu.be/uLf8YAaWzZw?si=VJHPfneqLHAR4Fdk"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open on YouTube ↗
+              </a>
+            </div>
+          </div>
+
+          <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Scratch card overlay"></canvas>
+        </div>
+
+        <button class="reveal-helper" id="revealHelperBtn" type="button">
+          Trouble scratching? Tap here to reveal
+        </button>
+
+        <div class="card-actions">
+          <button class="btn-ghost" type="button" data-prev>← Back</button>
+          <button class="btn-primary" type="button" data-next>
+            Next <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: THE HEARTFELT LETTER -->
+    <section class="page-card" data-page="6" aria-label="Heartfelt letter">
+      <div class="card-inner">
+        <p class="eyebrow">Chapter 05 · Straight From The Heart</p>
+        <h2 class="display-title">A note I actually mean</h2>
+
+        <article class="letter-paper" id="letterPaper">
+          <div class="letter-corner-tulip" aria-hidden="true">
+            <svg viewBox="0 0 42 52" width="34" height="42">
+              <path d="M21 49 C21 38 20 31 21 24" stroke="#6d9172" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M21 39 C13 36 10 29 12 22 C16 26 19 32 21 39 Z" fill="#8bb08f"/>
+              <path d="M21 26 C12 25 9 17 12 9 C15 13 19 18 21 26 Z" fill="#f497b6"/>
+              <path d="M21 26 C30 25 33 17 30 9 C27 13 23 18 21 26 Z" fill="#f497b6"/>
+              <path d="M21 26 C16 21 17 10 21 4 C25 10 26 21 21 26 Z" fill="#dd6d93"/>
+            </svg>
+          </div>
+
+          <div class="letter-body" id="letterBody">
+            <p class="letter-line">
+              deyyyy enaku yen lam therila lyk indha boy and girl friendship mela lam oru nambikai eh illama irundha oru person dhan naanu,
+            </p>
+            <p class="letter-line">
+              but after you guyss came into my lyk adhu elameyy poi ndra maari feel panna vaikudhu!
+            </p>
+            <p class="letter-line">
+              oru ponnu kitta elameey naa share panni nambi soldradhu elameyy enaku pudhusu dha — but yen oh therila nee, akshaya lam enakuuuu avloooooooo special!
+            </p>
+            <p class="letter-line">
+              no words can describe it! indha bond till the end en kudavey vandhaaaa rombaaaa sandhosham paduven!
+            </p>
+            <p class="letter-line letter-closing-line">
+              avlodhan en aasahh elameyyy.
+            </p>
+          </div>
+
+          <p class="letter-sign" id="letterSign">— Always grateful for you</p>
+        </article>
+
+        <div class="card-actions">
+          <button class="btn-ghost" type="button" data-prev>← Back</button>
+          <button class="btn-primary" type="button" data-next>
+            One last thing <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: FULL DIGITAL TULIP BOUQUET (FINALE) -->
+    <section class="page-card" data-page="7" aria-label="Digital tulip bouquet finale">
+      <div class="card-inner finale-layout">
+        <p class="eyebrow">Forever Blooming</p>
+        <h2 class="display-title">A bouquet that never fades</h2>
+
+        <div class="bouquet-stage" aria-hidden="true">
+          <svg class="full-bouquet" viewBox="0 0 320 300" width="275" height="258">
+            <defs>
+              <linearGradient id="paperWrapL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7e6d6"/>
+                <stop offset="100%" stop-color="#e5c8b0"/>
+              </linearGradient>
+              <linearGradient id="paperWrapR" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#faeee3"/>
+                <stop offset="100%" stop-color="#dfbfa5"/>
+              </linearGradient>
+              <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e07498"/>
+                <stop offset="50%" stop-color="#f7a8c2"/>
+                <stop offset="100%" stop-color="#df6d94"/>
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="160" cy="112" rx="115" ry="90" fill="#fde3ec" opacity="0.68"/>
+            <path d="M78 138 L160 282 L242 138 L206 96 L114 96 Z" fill="#eed6c2"/>
+
+            <g class="bouquet-stems">
+              <path d="M160 232 C136 184 102 146 84 96" stroke="#628667" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M160 232 C148 182 128 138 122 76" stroke="#6e9373" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M160 232 C160 176 160 128 160 66" stroke="#5d8262" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+              <path d="M160 232 C172 182 192 138 198 76" stroke="#6e9373" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M160 232 C184 184 218 146 236 96" stroke="#628667" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M126 166 C94 150 76 126 70 104 C98 114 118 134 126 166 Z" fill="#7ea483"/>
+              <path d="M194 166 C226 150 244 126 250 104 C222 114 202 134 194 166 Z" fill="#7ea483"/>
+              <path d="M148 156 C128 130 126 102 136 80 C148 100 154 126 148 156 Z" fill="#92b696"/>
+              <path d="M172 156 C192 130 194 102 184 80 C172 100 166 126 172 156 Z" fill="#92b696"/>
+            </g>
+
+            <g class="btulip bt-1" transform="translate(82 88) rotate(-24)">
+              <path d="M0 16 C-22 12 -28 -10 -22 -28 C-12 -18 -4 -4 0 16 Z" fill="#d9c2f2"/>
+              <path d="M0 16 C22 12 28 -10 22 -28 C12 -18 4 -4 0 16 Z" fill="#c7a9e9"/>
+              <path d="M0 16 C-16 6 -16 -24 0 -40 C16 -24 16 6 0 16 Z" fill="#b490df"/>
+            </g>
+
+            <g class="btulip bt-2" transform="translate(122 68) rotate(-11)">
+              <path d="M0 18 C-23 13 -28 -10 -22 -30 C-12 -20 -4 -4 0 18 Z" fill="#f9e29c"/>
+              <path d="M0 18 C23 13 28 -10 22 -30 C12 -20 4 -4 0 18 Z" fill="#f4d275"/>
+              <path d="M0 18 C-16 6 -16 -26 0 -42 C16 -26 16 6 0 18 Z" fill="#f7da84"/>
+            </g>
+
+            <g class="btulip bt-3" transform="translate(198 68) rotate(11)">
+              <path d="M0 18 C-23 13 -28 -10 -22 -30 C-12 -20 -4 -4 0 18 Z" fill="#fbcab2"/>
+              <path d="M0 18 C23 13 28 -10 22 -30 C12 -20 4 -4 0 18 Z" fill="#f4a282"/>
+              <path d="M0 18 C-16 6 -16 -26 0 -42 C16 -26 16 6 0 18 Z" fill="#f7b497"/>
+            </g>
+
+            <g class="btulip bt-4" transform="translate(238 88) rotate(24)">
+              <path d="M0 16 C-22 12 -28 -10 -22 -28 C-12 -18 -4 -4 0 16 Z" fill="#ffecf1"/>
+              <path d="M0 16 C22 12 28 -10 22 -28 C12 -18 4 -4 0 16 Z" fill="#f8bfd1"/>
+              <path d="M0 16 C-16 6 -16 -24 0 -40 C16 -24 16 6 0 16 Z" fill="#fbd2df"/>
+            </g>
+
+            <g class="btulip bt-5" transform="translate(160 56)">
+              <path d="M0 22 C-28 16 -34 -12 -26 -36 C-14 -22 -4 -4 0 22 Z" fill="#f7aac4"/>
+              <path d="M0 22 C28 16 34 -12 26 -36 C14 -22 4 -4 0 22 Z" fill="#f394b5"/>
+              <path d="M0 22 C-19 8 -19 -30 0 -48 C19 -30 19 8 0 22 Z" fill="#e16d96"/>
+              <path d="M0 18 C-8 4 -7 -18 0 -30 C7 -18 8 4 0 18 Z" fill="#ffd9e6" opacity="0.4"/>
+            </g>
+
+            <g class="btulip bt-6" transform="translate(116 116) rotate(-18)">
+              <path d="M0 16 C-20 11 -24 -9 -19 -25 C-10 -16 -3 -3 0 16 Z" fill="#f9a7bc"/>
+              <path d="M0 16 C20 11 24 -9 19 -25 C10 -16 3 -3 0 16 Z" fill="#ee849f"/>
+              <path d="M0 16 C-13 5 -13 -21 0 -34 C13 -21 13 5 0 16 Z" fill="#f598b0"/>
+            </g>
+
+            <g class="btulip bt-7" transform="translate(204 116) rotate(18)">
+              <path d="M0 16 C-20 11 -24 -9 -19 -25 C-10 -16 -3 -3 0 16 Z" fill="#ffdbe6"/>
+              <path d="M0 16 C20 11 24 -9 19 -25 C10 -16 3 -3 0 16 Z" fill="#f4a2be"/>
+              <path d="M0 16 C-13 5 -13 -21 0 -34 C13 -21 13 5 0 16 Z" fill="#f9bfd3"/>
+            </g>
+
+            <path d="M68 148 L160 286 L160 198 L98 138 Z" fill="url(#paperWrapL)"/>
+            <path d="M252 148 L160 286 L160 198 L222 138 Z" fill="url(#paperWrapR)"/>
+            <path d="M110 156 Q160 184 210 156 L160 284 Z" fill="#f4dfd0" opacity="0.65"/>
+
+            <g class="ribbon-bow">
+              <path d="M132 206 Q160 218 188 206 L191 218 Q160 230 129 218 Z" fill="url(#ribbonGrad)"/>
+              <path d="M158 212 C134 196 116 206 126 222 C136 232 150 222 158 212 Z" fill="#f089ad"/>
+              <path d="M162 212 C186 196 204 206 194 222 C184 232 170 222 162 212 Z" fill="#f089ad"/>
+              <path d="M154 216 L138 258 L150 250 L158 260 Z" fill="#e5789e"/>
+              <path d="M166 216 L182 258 L170 250 L162 260 Z" fill="#e5789e"/>
+              <circle cx="160" cy="213" r="8" fill="#d65f87"/>
+            </g>
+          </svg>
+        </div>
+
+        <p class="body-copy finale-copy">
+          Thank you for being a safe place, a bright soul, and a bond I'll always want to keep till the end.
+        </p>
+        <p class="finale-signature">Here's to us — always.</p>
+
+        <div class="card-actions">
+          <button class="btn-ghost" type="button" data-prev>← Back</button>
+          <button class="btn-primary" type="button" id="replayBtn">
+            Replay from start ↺
+          </button>
+        </div>
+        <p class="tiny-footer">Made with zero rush, only genuine appreciation.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Memory preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">×</button>
+    <div class="lightbox-card" id="lightboxCard">
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <p class="lightbox-note" id="lightboxNote"></p>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       EASY CUSTOMIZATION — Edit anything here!
+       ========================================================= */
+    const SITE_CONFIG = {
+      bestieName: "bestie",
+      envelopeLabel: "favorite person",
+
+      youtubeVideoId: "uLf8YAaWzZw",
+      youtubeUrl: "https://youtu.be/uLf8YAaWzZw?si=VJHPfneqLHAR4Fdk",
+
+      tulipReasons: [
+        {
+          label: "Pink",
+          color: "#f497b6",
+          dark: "#df6d95",
+          light: "#ffd9e6",
+          note: "The way you listen without judging makes every heavy day feel lighter."
+        },
+        {
+          label: "Peach",
+          color: "#f7b497",
+          dark: "#e68e6b",
+          light: "#fde2d5",
+          note: "Your energy is pure warmth — somehow you make normal conversations memorable."
+        },
+        {
+          label: "Lavender",
+          color: "#cbb2eb",
+          dark: "#a482d4",
+          light: "#eee5fb",
+          note: "Trusting someone this easily was new for me, and you never made it feel scary."
+        },
+        {
+          label: "Yellow",
+          color: "#f6dc87",
+          dark: "#dfc05b",
+          light: "#fff3c9",
+          note: "Your laugh honestly fixes moods faster than anything else ever could."
+        },
+        {
+          label: "Coral",
+          color: "#f598b0",
+          dark: "#dc6f8b",
+          light: "#ffe0e8",
+          note: "The tiny check-ins and random talks mean way more than I probably say out loud."
+        },
+        {
+          label: "Cream",
+          color: "#f5e3e8",
+          dark: "#dfbcc6",
+          light: "#fff6f8",
+          note: "No matter how life changes, I genuinely hope this bond stays just as real."
+        }
+      ],
+
+      // Optional: drop photo1.jpg .. photo4.jpg in assets/ folder
+      // If not added, cute tulip placeholders show automatically!
+      polaroids: [
+        {
+          src: "assets/photo1.jpg",
+          caption: "Softest comfort",
+          note: "Replace assets/photo1.jpg with your favorite photo together!",
+          tilt: "-3deg",
+          tapeTilt: "-4deg",
+          bg: "linear-gradient(145deg, #fde8ef, #fff6f9)",
+          petal: "#f497b6"
+        },
+        {
+          src: "assets/photo2.jpg",
+          caption: "Our golden chaos",
+          note: "Replace assets/photo2.jpg with a funny or candid memory!",
+          tilt: "2.5deg",
+          tapeTilt: "3deg",
+          bg: "linear-gradient(145deg, #fef4d7, #fffaf0)",
+          petal: "#f2ca63"
+        },
+        {
+          src: "assets/photo3.jpg",
+          caption: "Safe space vibes",
+          note: "Replace assets/photo3.jpg with a memory you never want to forget!",
+          tilt: "1.8deg",
+          tapeTilt: "-2deg",
+          bg: "linear-gradient(145deg, #f0e6fb, #faf6ff)",
+          petal: "#b998e5"
+        },
+        {
+          src: "assets/photo4.jpg",
+          caption: "Till the end",
+          note: "Replace assets/photo4.jpg with a sweet group moment (with Akshaya too!).",
+          tilt: "-2.2deg",
+          tapeTilt: "4deg",
+          bg: "linear-gradient(145deg, #fde8de, #fff7f2)",
+          petal: "#f4a482"
+        }
+      ]
+    };
+
+    /* State & Elements */
+    const pages = Array.from(document.querySelectorAll(".page-card"));
+    const TOTAL_PAGES = pages.length;
+    let currentPage = 1;
+    let maxVisited = 1;
+
+    const tulipStepsEl = document.getElementById("tulipSteps");
+    const progressCountEl = document.getElementById("progressCount");
+
+    document.getElementById("envelopeName").textContent = SITE_CONFIG.envelopeLabel;
+    document.getElementById("welcomeName").textContent = SITE_CONFIG.bestieName;
+    document.getElementById("youtubeFallbackLink").href = SITE_CONFIG.youtubeUrl;
+
+    function tulipBudSvg(color = "#f497b6", dark = "#d65f87", size = 18) {
+      return `
+        <svg viewBox="0 0 28 34" width="${size}" height="${Math.round(size * 1.2)}" aria-hidden="true">
+          <path d="M14 32 V17" stroke="#6f9474" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M14 26 C9 24 7 19 8.5 14 C11 17 13 21 14 26 Z" fill="#8eb393"/>
+          <path d="M14 19 C7.5 18 5.5 11.5 7.5 5.5 C10 8.5 12.5 12 14 19 Z" fill="${color}"/>
+          <path d="M14 19 C20.5 18 22.5 11.5 20.5 5.5 C18 8.5 15.5 12 14 19 Z" fill="${color}"/>
+          <path d="M14 19 C9.5 15 10.5 6.5 14 2.5 C17.5 6.5 18.5 15 14 19 Z" fill="${dark}"/>
+        </svg>
+      `;
+    }
+
+    const stepColors = [
+      ["#f497b6", "#d65f87"],
+      ["#f7b497", "#e68e6b"],
+      ["#cbb2eb", "#a482d4"],
+      ["#f6dc87", "#dfc05b"],
+      ["#f598b0", "#d65f87"],
+      ["#cbb2eb", "#a482d4"],
+      ["#f497b6", "#d65f87"]
+    ];
+
+    function buildProgressBar() {
+      tulipStepsEl.innerHTML = "";
+      for (let i = 1; i <= TOTAL_PAGES; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "step-bud";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-label", `Go to page ${i}`);
+        const [c, d] = stepColors[(i - 1) % stepColors.length];
+        btn.innerHTML = tulipBudSvg(c, d, 16);
+        btn.addEventListener("click", () => goToPage(i));
+        tulipStepsEl.appendChild(btn);
+      }
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const buttons = tulipStepsEl.querySelectorAll(".step-bud");
+      buttons.forEach((btn, idx) => {
+        const pageNum = idx + 1;
+        btn.classList.toggle("visited", pageNum <= maxVisited);
+        btn.classList.toggle("current", pageNum === currentPage);
+        btn.setAttribute("aria-selected", pageNum === currentPage ? "true" : "false");
+      });
+      progressCountEl.textContent = `${currentPage} / ${TOTAL_PAGES}`;
+    }
+
+    let letterTimerIds = [];
+
+    function goToPage(target) {
+      if (target < 1 || target > TOTAL_PAGES || target === currentPage) return;
+
+      const currentEl = pages[currentPage - 1];
+      const nextEl = pages[target - 1];
+
+      currentEl.classList.remove("active");
+      currentEl.classList.add("leaving");
+      setTimeout(() => currentEl.classList.remove("leaving"), 450);
+
+      currentPage = target;
+      maxVisited = Math.max(maxVisited, currentPage);
+
+      nextEl.classList.add("active");
+      updateProgressBar();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (currentPage === 5) {
+        requestAnimationFrame(() => initScratchCard(false));
+      }
+      if (currentPage === 6) {
+        revealLetterLines();
+      }
+      if (currentPage === 7) {
+        burstPetals(32);
+      }
+    }
+
+    document.querySelectorAll("[data-next]").forEach((btn) => {
+      btn.addEventListener("click", () => goToPage(currentPage + 1));
+    });
+
+    document.querySelectorAll("[data-prev]").forEach((btn) => {
+      btn.addEventListener("click", () => goToPage(currentPage - 1));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        return;
+      }
+      if (e.key === "ArrowRight" && currentPage < TOTAL_PAGES) goToPage(currentPage + 1);
+      if (e.key === "ArrowLeft" && currentPage > 1) goToPage(currentPage - 1);
+    });
+
+    const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+    const envelopeVisual = document.getElementById("envelopeVisual");
+    openEnvelopeBtn.addEventListener("click", () => {
+      if (envelopeVisual.classList.contains("is-open")) {
+        goToPage(2);
+        return;
+      }
+      envelopeVisual.classList.add("is-open");
+      burstPetals(16);
+      setTimeout(() => goToPage(2), 780);
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      envelopeVisual.classList.remove("is-open");
+      resetLetterLines();
+      goToPage(1);
+    });
+
+    /* PAGE 3: Pick a Tulip Interactive Garden */
+    const tulipGardenEl = document.getElementById("tulipGarden");
+    const reasonTagEl = document.getElementById("reasonTag");
+    const reasonTextEl = document.getElementById("reasonText");
+    const bouquetBannerEl = document.getElementById("bouquetBanner");
+    const bloomedSet = new Set();
+
+    function buildTulipGarden() {
+      tulipGardenEl.innerHTML = "";
+      SITE_CONFIG.tulipReasons.forEach((item, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "garden-tulip-btn";
+        btn.setAttribute("aria-label", `${item.label} tulip reason`);
+        btn.innerHTML = `
+          <svg viewBox="0 0 56 64" width="52" height="58" aria-hidden="true">
+            <path d="M28 60 V34" stroke="#6c9171" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M28 49 C17 46 13 37 16 28 C21 33 25 40 28 49 Z" fill="#8bb08f"/>
+            <path d="M28 44 C38 41 42 33 40 25 C35 30 31 36 28 44 Z" fill="#8bb08f"/>
+            <path class="gt-left" d="M28 34 C14 33 10 20 14 9 C19 14 24 22 28 34 Z" fill="${item.color}"/>
+            <path class="gt-right" d="M28 34 C42 33 46 20 42 9 C37 14 32 22 28 34 Z" fill="${item.color}"/>
+            <path class="gt-center" d="M28 34 C19 26 20 10 28 3 C36 10 37 26 28 34 Z" fill="${item.dark}"/>
+            <path d="M28 30 C23 23 24 13 28 8 C32 13 33 23 28 30 Z" fill="${item.light}" opacity="0.45"/>
+          </svg>
+          <span class="gt-label">${item.label}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          tulipGardenEl.querySelectorAll(".garden-tulip-btn").forEach((el) => el.classList.remove("selected"));
+          btn.classList.add("bloomed", "selected");
+          const isNew = !bloomedSet.has(index);
+          bloomedSet.add(index);
+
+          reasonTagEl.textContent = `${item.label} tulip · ${bloomedSet.size} of ${SITE_CONFIG.tulipReasons.length} bloomed`;
+          reasonTextEl.classList.remove("pop");
+          void reasonTextEl.offsetWidth;
+          reasonTextEl.textContent = item.note;
+          reasonTextEl.classList.add("pop");
+
+          if (isNew && bloomedSet.size === SITE_CONFIG.tulipReasons.length) {
+            bouquetBannerEl.hidden = false;
+            burstPetals(24);
+          }
+        });
+
+        tulipGardenEl.appendChild(btn);
+      });
+    }
+
+    /* PAGE 4: Polaroid Memory Wall + Lightbox */
+    const polaroidGridEl = document.getElementById("polaroidGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxMedia = document.getElementById("lightboxMedia");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxNote = document.getElementById("lightboxNote");
+
+    function createFallbackArt(item) {
+      return `
+        <div class="polaroid-fallback" style="background: ${item.bg}">
+          ${tulipBudSvg(item.petal, "#d65f87", 48)}
+          <span>Add photo here</span>
+        </div>
+      `;
+    }
+
+    function buildPolaroids() {
+      polaroidGridEl.innerHTML = "";
+      SITE_CONFIG.polaroids.forEach((item) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "polaroid-card";
+        card.style.setProperty("--tilt", item.tilt);
+        card.style.setProperty("--tape-tilt", item.tapeTilt);
+
+        const media = document.createElement("div");
+        media.className = "polaroid-photo";
+
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.caption;
+        img.loading = "lazy";
+
+        let hasImage = true;
+        img.onerror = () => {
+          hasImage = false;
+          media.innerHTML = createFallbackArt(item);
+        };
+        media.appendChild(img);
+
+        const cap = document.createElement("p");
+        cap.className = "polaroid-caption";
+        cap.textContent = item.caption;
+
+        card.appendChild(media);
+        card.appendChild(cap);
+
+        card.addEventListener("click", () => {
+          lightboxMedia.innerHTML = hasImage
+            ? `<img src="${item.src}" alt="${item.caption}" />`
+            : createFallbackArt(item);
+          lightboxCaption.textContent = item.caption;
+          lightboxNote.textContent = item.note;
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+        });
+
+        polaroidGridEl.appendChild(card);
+      });
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    /* PAGE 5: Scratch-to-Reveal Song Card (YouTube Embed) */
+    const scratchWrapper = document.getElementById("scratchWrapper");
+    const scratchCanvas = document.getElementById("scratchCanvas");
+    const revealHelperBtn = document.getElementById("revealHelperBtn");
+    const videoFrame = document.getElementById("videoFrame");
+    const vinylDisc = document.getElementById("vinylDisc");
+    const playSongBtn = document.getElementById("playSongBtn");
+
+    let scratchInitialized = false;
+    let scratchRevealed = false;
+    let isScratching = false;
+    let scratchCheckCounter = 0;
+    let lastScratchWidth = 0;
+
+    function mountYouTube(autoplay = false) {
+      const autoParam = autoplay ? "1" : "0";
+      const src = `https://www.youtube.com/embed/${SITE_CONFIG.youtubeVideoId}?rel=0&playsinline=1&modestbranding=1&autoplay=${autoParam}`;
+      videoFrame.innerHTML = `
+        <iframe
+          src="${src}"
+          title="Dedicated song for you"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      `;
+      if (autoplay) {
+        vinylDisc.classList.add("spinning");
+      }
+    }
+
+    function revealScratchCard() {
+      if (scratchRevealed) return;
+      scratchRevealed = true;
+      scratchCanvas.classList.add("revealed");
+      revealHelperBtn.classList.add("hidden");
+      mountYouTube(false);
+      vinylDisc.classList.add("spinning");
+      burstPetals(24);
+    }
+
+    playSongBtn.addEventListener("click", () => {
+      if (!scratchRevealed) revealScratchCard();
+      mountYouTube(true);
+    });
+
+    revealHelperBtn.addEventListener("click", revealScratchCard);
+
+    function initScratchCard(forceReset = false) {
+      if (scratchRevealed && !forceReset) return;
+      if (scratchInitialized && !forceReset) return;
+
+      const w = scratchWrapper.offsetWidth;
+      const h = scratchWrapper.offsetHeight;
+      if (w === 0 || h === 0) return;
+
+      scratchInitialized = true;
+      lastScratchWidth = w;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      scratchCanvas.width = Math.round(w * dpr);
+      scratchCanvas.height = Math.round(h * dpr);
+
+      const ctx = scratchCanvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#f2b6ca");
+      grad.addColorStop(0.32, "#f9dce6");
+      grad.addColorStop(0.62, "#e5b8dc");
+      grad.addColorStop(1, "#f3c1b5");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = "#ffffff";
+      for (let x = -h; x < w + h; x += 28) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + 12, 0);
+        ctx.lineTo(x + 12 - h * 0.5, h);
+        ctx.lineTo(x - h * 0.5, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.save();
+      for (let i = 0; i < 42; i++) {
+        const dx = Math.random() * w;
+        const dy = Math.random() * h;
+        const r = Math.random() * 2 + 0.8;
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.65)" : "rgba(214,95,135,0.22)";
+        ctx.beginPath();
+        ctx.arc(dx, dy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.fillStyle = "#6e3d52";
+      ctx.textAlign = "center";
+      ctx.font = '700 32px "Caveat", cursive';
+      ctx.fillText("Scratch here", w / 2, h / 2 - 8);
+
+      ctx.fillStyle = "#87576a";
+      ctx.font = '600 13px "Quicksand", sans-serif';
+      ctx.fillText("there's a little surprise tucked inside", w / 2, h / 2 + 20);
+    }
+
+    function getPointerPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const scaleX = scratchWrapper.offsetWidth / rect.width;
+      const scaleY = scratchWrapper.offsetHeight / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function scratchAt(x, y) {
+      const ctx = scratchCanvas.getContext("2d");
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 26, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function checkScratchPercent() {
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+      if (!w || !h) return;
+      const ctx = scratchCanvas.getContext("2d");
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let cleared = 0;
+      let total = 0;
+      for (let i = 3; i < data.length; i += 4 * 24) {
+        total++;
+        if (data[i] < 128) cleared++;
+      }
+      if (total > 0 && cleared / total > 0.36) {
+        revealScratchCard();
+      }
+    }
+
+    scratchCanvas.addEventListener("pointerdown", (e) => {
+      if (scratchRevealed) return;
+      isScratching = true;
+      scratchCanvas.setPointerCapture(e.pointerId);
+      const pos = getPointerPos(e);
+      scratchAt(pos.x, pos.y);
+    });
+
+    scratchCanvas.addEventListener("pointermove", (e) => {
+      if (!isScratching || scratchRevealed) return;
+      const pos = getPointerPos(e);
+      scratchAt(pos.x, pos.y);
+      scratchCheckCounter++;
+      if (scratchCheckCounter % 6 === 0) {
+        checkScratchPercent();
+      }
+    });
+
+    ["pointerup", "pointercancel", "pointerleave"].forEach((evt) => {
+      scratchCanvas.addEventListener(evt, () => {
+        if (!isScratching) return;
+        isScratching = false;
+        checkScratchPercent();
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      if (currentPage === 5 && !scratchRevealed && scratchWrapper.offsetWidth !== lastScratchWidth) {
+        initScratchCard(true);
+      }
+    });
+
+    /* PAGE 6: Gentle Line-by-Line Letter Reveal */
+    function resetLetterLines() {
+      letterTimerIds.forEach((id) => clearTimeout(id));
+      letterTimerIds = [];
+      document.querySelectorAll(".letter-line, .letter-sign").forEach((el) => {
+        el.classList.remove("show");
+      });
+    }
+
+    function revealLetterLines() {
+      resetLetterLines();
+      const lines = Array.from(document.querySelectorAll(".letter-line"));
+      lines.forEach((line, idx) => {
+        const id = setTimeout(() => line.classList.add("show"), 180 + idx * 420);
+        letterTimerIds.push(id);
+      });
+      const signId = setTimeout(() => {
+        document.getElementById("letterSign").classList.add("show");
+      }, 180 + lines.length * 420 + 180);
+      letterTimerIds.push(signId);
+    }
+
+    /* Ambient Floating Tulip Petals Canvas */
+    const petalsCanvas = document.getElementById("petalsCanvas");
+    const pCtx = petalsCanvas.getContext("2d");
+    const petalPalette = ["#f8b4cb", "#fcd2df", "#f9c6b0", "#dcc8f5", "#fae5a2"];
+    let petals = [];
+
+    function resizePetalsCanvas() {
+      petalsCanvas.width = window.innerWidth;
+      petalsCanvas.height = window.innerHeight;
+    }
+
+    function createPetal(burst = false) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      return {
+        x: burst ? w / 2 + (Math.random() - 0.5) * 160 : Math.random() * w,
+        y: burst ? h * 0.42 + (Math.random() - 0.5) * 60 : Math.random() * -h,
+        size: 7 + Math.random() * 9,
+        speedY: burst ? 1.1 + Math.random() * 2.2 : 0.45 + Math.random() * 0.85,
+        speedX: burst ? (Math.random() - 0.5) * 3.8 : (Math.random() - 0.5) * 0.6,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.03,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.015 + Math.random() * 0.02,
+        color: petalPalette[Math.floor(Math.random() * petalPalette.length)],
+        alpha: burst ? 0.92 : 0.5 + Math.random() * 0.35,
+        burst
+      };
+    }
+
+    function burstPetals(count = 20) {
+      for (let i = 0; i < count; i++) {
+        petals.push(createPetal(true));
+      }
+    }
+
+    function drawPetal(p) {
+      pCtx.save();
+      pCtx.translate(p.x, p.y);
+      pCtx.rotate(p.angle);
+      pCtx.globalAlpha = p.alpha;
+      pCtx.fillStyle = p.color;
+      pCtx.beginPath();
+      pCtx.moveTo(0, -p.size);
+      pCtx.bezierCurveTo(p.size * 0.85, -p.size * 0.5, p.size * 0.72, p.size * 0.72, 0, p.size);
+      pCtx.bezierCurveTo(-p.size * 0.72, p.size * 0.72, -p.size * 0.85, -p.size * 0.5, 0, -p.size);
+      pCtx.fill();
+      pCtx.restore();
+    }
+
+    function animatePetals() {
+      pCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.sway += p.swaySpeed;
+        p.x += p.speedX + Math.sin(p.sway) * 0.45;
+        p.y += p.speedY;
+        p.angle += p.spin;
+        if (p.burst) {
+          p.speedX *= 0.985;
+          p.alpha -= 0.0045;
+          if (p.alpha <= 0.02 || p.y > petalsCanvas.height + 30) {
+            petals.splice(i, 1);
+            continue;
+          }
+        } else if (p.y > petalsCanvas.height + 24) {
+          p.y = -20;
+          p.x = Math.random() * petalsCanvas.width;
+        }
+        drawPetal(p);
+      }
+      requestAnimationFrame(animatePetals);
+    }
+
+    /* Initialize Everything */
+    resizePetalsCanvas();
+    window.addEventListener("resize", resizePetalsCanvas);
+
+    const ambientCount = window.innerWidth < 520 ? 14 : 22;
+    for (let i = 0; i < ambientCount; i++) {
+      const p = createPetal(false);
+      p.y = Math.random() * window.innerHeight;
+      petals.push(p);
+    }
+
+    buildProgressBar();
+    buildTulipGarden();
+    buildPolaroids();
+    animatePetals();
+  </script>
+</body>
+</html>
